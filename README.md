@@ -119,7 +119,7 @@ git clone https://github.com/ndr08-tech/Kriptografi-dan-Steganografi-Nadir.git
 Masuk ke folder proyek:
 
 ```bash
-cd jadwal-pelajaran-xor
+cd Kriptografi-dan-Steganografi-Nadir
 ```
 
 Ganti `USERNAME` dengan username GitHub pemilik repository.
