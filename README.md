@@ -113,13 +113,13 @@ Pastikan perangkat sudah memiliki:
 Buka terminal dan jalankan:
 
 ```bash
-git clone https://github.com/USERNAME/aplikasi-jadwal-pelajaran-xor.git
+git clone https://github.com/ndr08-tech/Kriptografi-dan-Steganografi-Nadir.git
 ```
 
 Masuk ke folder proyek:
 
 ```bash
-cd aplikasi-jadwal-pelajaran-xor
+cd jadwal-pelajaran-xor
 ```
 
 Ganti `USERNAME` dengan username GitHub pemilik repository.
