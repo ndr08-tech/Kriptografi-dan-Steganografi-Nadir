@@ -1,160 +1,246 @@
-Aplikasi Jadwal Pelajaran dengan Kriptografi Stream XOR
-Deskripsi
 
-Aplikasi ini merupakan sistem informasi jadwal pelajaran sederhana berbasis Python Flask dan database MySQL. Aplikasi menerapkan kriptografi simetris menggunakan metode Stream XOR untuk melindungi data nama guru sebelum disimpan ke database.
+# Aplikasi Jadwal Pelajaran dengan Kriptografi Stream XOR
 
-Teknologi
-Python
-Flask
-MySQL
-HTML dan CSS
-Bootstrap 5
-Kriptografi Stream XOR
-Fitur Aplikasi
-Create: Menambahkan jadwal pelajaran.
-Read: Menampilkan daftar jadwal pelajaran.
-Update: Mengubah data jadwal pelajaran.
-Delete: Menghapus jadwal pelajaran.
-Enkripsi XOR: Mengenkripsi nama guru sebelum disimpan ke MySQL.
-Dekripsi XOR: Mengembalikan nama guru saat ditampilkan di aplikasi.
-Struktur Database
+## Deskripsi Proyek
 
-Nama database: jadwal_pelajaran
+Aplikasi Jadwal Pelajaran merupakan aplikasi berbasis web yang dibuat menggunakan Python Flask dan database MySQL.
 
-Nama tabel: jadwal
+Aplikasi ini digunakan untuk mengelola data jadwal pelajaran sekolah melalui proses CRUD (Create, Read, Update, Delete).
 
-Kolom	Tipe Data
-id	INT AUTO_INCREMENT
-hari	VARCHAR(20)
-jam	VARCHAR(30)
-mata_pelajaran	VARCHAR(100)
-nama_guru	TEXT
-Cara Kerja Enkripsi XOR
+Selain itu, aplikasi menerapkan algoritma kriptografi simetris Stream XOR untuk mengenkripsi nama guru sebelum data disimpan ke dalam database MySQL.
 
-Enkripsi dilakukan sebelum nama guru dimasukkan ke database.
+## Tujuan
 
-Tahapan:
+1. Membuat aplikasi CRUD menggunakan database MySQL.
+2. Menerapkan konsep kriptografi simetris Stream XOR.
+3. Melindungi data nama guru menggunakan proses enkripsi.
+4. Memahami proses enkripsi dan dekripsi pada aplikasi berbasis web.
 
-Pengguna memasukkan nama guru.
-Program mengubah teks menjadi byte UTF-8.
-Program melakukan operasi XOR dengan kunci rahasia.
-Hasil enkripsi diubah menjadi Base64.
-Ciphertext disimpan ke database MySQL.
-Ketika data ditampilkan, program melakukan dekripsi sehingga nama guru kembali terbaca.
+## Teknologi yang Digunakan
 
-Rumus XOR:
+- Python 3
+- Flask
+- MySQL
+- HTML
+- CSS
+- Bootstrap 5
+- Stream XOR
+- phpMyAdmin
+
+## Fitur Aplikasi
+
+- Menambahkan jadwal pelajaran.
+- Melihat seluruh jadwal pelajaran.
+- Mengedit jadwal pelajaran.
+- Menghapus jadwal pelajaran.
+- Mengenkripsi nama guru sebelum disimpan ke database.
+- Mendekripsi nama guru ketika ditampilkan pada halaman aplikasi.
+
+## Struktur Folder
+
+```text
+aplikasi-jadwal-pelajaran-xor/
+│
+├── app.py
+├── crypto.py
+├── database.sql
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## Struktur Database
+
+Nama database: `jadwal_pelajaran`
+
+Nama tabel: `jadwal`
+
+| Nama Kolom | Tipe Data | Keterangan |
+|---|---|---|
+| id | INT | Primary Key, Auto Increment |
+| hari | VARCHAR(20) | Hari pelajaran |
+| jam | VARCHAR(30) | Jam pelajaran |
+| mata_pelajaran | VARCHAR(100) | Nama mata pelajaran |
+| nama_guru | TEXT | Nama guru dalam bentuk ciphertext |
+
+## Implementasi Kriptografi Stream XOR
+
+Aplikasi menggunakan operasi XOR untuk mengenkripsi nama guru.
+
+Proses enkripsi dilakukan sebelum data nama guru dimasukkan ke database MySQL.
+
+Rumus enkripsi:
 
 C = P XOR K
 
 Keterangan:
 
-C = Ciphertext
-P = Plaintext
-K = Kunci enkripsi
-Panduan Instalasi
-1. Persiapan
+- C = Ciphertext (hasil enkripsi)
+- P = Plaintext (data asli)
+- K = Key (kunci rahasia)
 
-Pastikan sudah menginstal:
+### Proses Enkripsi
 
-Python 3
-XAMPP
-MySQL
-Visual Studio Code
-2. Clone Repository
-bash
+1. Pengguna memasukkan nama guru melalui formulir.
+2. Program mengubah teks menjadi byte UTF-8.
+3. Program melakukan operasi XOR antara plaintext dan kunci.
+4. Hasil enkripsi dikonversi menjadi format Base64.
+5. Hasil enkripsi disimpan ke database MySQL.
+
+### Proses Dekripsi
+
+1. Program mengambil ciphertext dari database.
+2. Ciphertext dikonversi kembali menjadi byte.
+3. Program melakukan operasi XOR menggunakan kunci yang sama.
+4. Hasil dekripsi dikembalikan menjadi teks asli.
+5. Nama guru ditampilkan pada aplikasi.
+
+## Persyaratan Instalasi
+
+Pastikan perangkat sudah memiliki:
+
+- Python 3
+- XAMPP
+- MySQL
+- Visual Studio Code
+- Browser
+
+## Panduan Instalasi dan Menjalankan Aplikasi
+
+### 1. Clone Repository
+
+Buka terminal dan jalankan:
+
+```bash
 git clone https://github.com/USERNAME/aplikasi-jadwal-pelajaran-xor.git
+```
 
+Masuk ke folder proyek:
 
-Masuk ke folder:
-
-bash
+```bash
 cd aplikasi-jadwal-pelajaran-xor
+```
 
-3. Membuat Virtual Environment
-bash
+Ganti `USERNAME` dengan username GitHub pemilik repository.
+
+### 2. Membuat Virtual Environment
+
+```bash
 python -m venv venv
+```
 
+Aktifkan virtual environment pada Windows:
 
-Aktifkan di Windows:
-
-bash
+```bash
 venv\Scripts\activate
+```
 
-4. Instal Library
-bash
+### 3. Instal Library
+
+Jalankan:
+
+```bash
 pip install -r requirements.txt
+```
 
-5. Konfigurasi Environment
+### 4. Konfigurasi File Environment
 
-Salin .env.example menjadi .env.
+Salin file `.env.example` menjadi `.env`.
 
-Atur konfigurasi:
+Isi konfigurasi:
 
-env
+```env
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=
 DB_NAME=jadwal_pelajaran
 
 ENCRYPTION_KEY=rahasia_jadwal_pelajaran_2026
+```
 
+Sesuaikan konfigurasi dengan MySQL yang digunakan.
 
-Sesuaikan password MySQL dengan konfigurasi komputer masing-masing.
+Catatan: Gunakan kunci enkripsi yang sama dengan kunci saat data disimpan. Jangan mengunggah file `.env` ke GitHub.
 
-Penting: Gunakan kunci yang sama selama data terenkripsi masih digunakan. Jika kunci berubah, data lama tidak dapat didekripsi dengan benar.
+### 5. Membuat Database MySQL
 
-6. Import Database
-Jalankan XAMPP.
-Aktifkan MySQL.
-Buka http://localhost/phpmyadmin.
-Pilih menu Import.
-Pilih file database.sql.
-Klik Import.
-7. Menjalankan Aplikasi
+1. Buka XAMPP.
+2. Aktifkan Apache dan MySQL.
+3. Buka browser.
+4. Masuk ke http://localhost/phpmyadmin.
+5. Pilih menu Import.
+6. Pilih file `database.sql`.
+7. Klik Import.
 
-Jalankan perintah:
+Database `jadwal_pelajaran` akan dibuat beserta tabel `jadwal`.
 
-bash
+### 6. Menjalankan Aplikasi
+
+Buka terminal pada folder proyek dan jalankan:
+
+```bash
 python app.py
+```
 
+Jika berhasil, buka browser dan akses:
 
-Buka browser:
-
+```text
 http://127.0.0.1:5000
+```
 
-Pengujian Aplikasi
-Pengujian Create
+Aplikasi Jadwal Pelajaran siap digunakan.
 
-Masukkan jadwal pelajaran baru beserta nama guru, kemudian klik Tambah Jadwal.
+## Pengujian Aplikasi
 
-Pengujian Read
+### Pengujian Create
 
-Periksa apakah jadwal yang dimasukkan muncul di halaman aplikasi.
+Masukkan hari, jam, mata pelajaran, dan nama guru. Klik tombol Tambah Jadwal.
 
-Pengujian Update
+### Pengujian Read
 
-Klik tombol Edit, ubah nama guru atau jadwal, lalu simpan perubahan.
+Periksa apakah data jadwal yang telah dimasukkan muncul pada tabel aplikasi.
 
-Pengujian Delete
+### Pengujian Update
 
-Klik tombol Hapus dan konfirmasi penghapusan.
+Klik tombol Edit, ubah data jadwal, kemudian simpan perubahan.
 
-Pengujian Enkripsi
+### Pengujian Delete
 
-Buka phpMyAdmin dan jalankan:
+Klik tombol Hapus dan konfirmasi penghapusan data.
 
-sql
+### Pengujian Enkripsi XOR
+
+Buka phpMyAdmin dan jalankan perintah:
+
+```sql
 USE jadwal_pelajaran;
 
 SELECT * FROM jadwal;
+```
 
+Periksa kolom `nama_guru`.
 
-Periksa kolom nama_guru. Data yang tersimpan seharusnya berupa ciphertext Base64, bukan nama guru asli.
+Data nama guru seharusnya tersimpan dalam bentuk ciphertext Base64, bukan teks nama asli.
 
-Kesimpulan
+## Kesimpulan
 
-Aplikasi ini berhasil mengimplementasikan simulasi CRUD pada database MySQL dengan tambahan proses enkripsi dan dekripsi Stream XOR. Nama guru dienkripsi sebelum disimpan dan didekripsi ketika ditampilkan kembali melalui aplikasi.
+Aplikasi Jadwal Pelajaran ini mengimplementasikan proses CRUD pada database MySQL dengan menerapkan konsep kriptografi simetris XOR.
 
-Catatan Keamanan
+Nama guru dienkripsi sebelum disimpan ke database dan didekripsi kembali ketika ditampilkan pada aplikasi.
 
-Implementasi XOR pada proyek ini ditujukan untuk pembelajaran konsep kriptografi simetris. Penggunaan XOR dengan kunci berulang tidak aman untuk melindungi data sensitif dalam aplikasi produksi.
+Melalui aplikasi ini, pengguna dapat memahami penerapan dasar kriptografi simetris dalam pengelolaan data menggunakan Python, Flask, dan MySQL.
+
+## Catatan Keamanan
+
+Implementasi XOR dengan kunci berulang dalam proyek ini ditujukan untuk pembelajaran. Metode ini tidak menyediakan autentikasi integritas dan tidak direkomendasikan untuk melindungi data sensitif dalam aplikasi produksi.
+
+---
+
+**Nama Proyek:** Aplikasi Jadwal Pelajaran dengan Kriptografi Stream XOR
+
+**Bahasa Pemrograman:** Python
+
+**Database:** MySQL
+
+**Framework:** Flask
